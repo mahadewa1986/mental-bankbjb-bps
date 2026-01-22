@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabungan Digital - BJB & Bali Public School</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bjb-blue: #0060AF;
+            --bjb-yellow: #FFCB05;
+            --bps-green: #008855;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Styling Header */
+        .header-section {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--bjb-yellow);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bank-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: right;
+        }
+
+        /* Logo Styling */
+        .logo-img {
+            height: 70px;
+            object-fit: contain;
+        }
+
+        /* Card Customization */
+        .custom-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            background: white;
+            transition: transform 0.2s;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header-custom {
+            background: var(--bjb-blue);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        /* Total Savings Box */
+        .total-box {
+            background: linear-gradient(135deg, var(--bjb-blue), #004d8c);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .total-box::after {
+            content: '\f4c0'; /* FontAwesome icon code */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .total-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--bjb-yellow);
+        }
+
+        /* Button Styling */
+        .btn-bjb {
+            background-color: var(--bjb-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-bjb:hover {
+            background-color: #004d8c;
+            color: white;
+        }
+
+        /* Action Buttons in Table */
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin: 0 2px;
+        }
+
+        .table-custom thead {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        
+        /* Search Box Styling */
+        .search-container {
+            position: relative;
+        }
+        .search-container input {
+            padding-left: 35px;
+            border-radius: 20px;
+        }
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        /* Responsive Logo Adjustment */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .bank-info, .school-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Footer Styling */
+        .footer-bjb {
+            margin-top: auto;
+            background-color: #e9ecef;
+            color: var(--bjb-blue);
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER SECTION -->
+    <header class="header-section">
+        <div class="container">
+            <div class="header-content">
+                <!-- KIRI: Logo Bali Public School -->
+                <div class="school-info">
+                    <img src="logo bps school.jpeg" 
+                         onerror="this.src='https://placehold.co/100x100?text=Logo+BPS'" 
+                         alt="Logo Bali Public School" 
+                         class="logo-img">
+                    <div class="d-none d-md-block">
+                        <h4 class="m-0 fw-bold" style="color: var(--bps-green)">BALI PUBLIC SCHOOL</h4>
+                        <small class="text-muted">Education for a Better Future</small>
+                    </div>
+                </div>
+                
+                <!-- KANAN: Logo Bank BJB (Hanya logo) -->
+                <div class="bank-info">
+                    <img src="logo bjb Denpasar.jpeg" 
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/id/8/87/Bank_BJB_logo.svg'" 
+                         alt="Logo Bank BJB" 
+                         class="logo-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container pb-5">
+        <div class="row g-4">
+            
+            <!-- LEFT COLUMN: INPUT FORM -->
+            <div class="col-lg-4">
+                <div class="custom-card h-100">
+                    <div class="card-header-custom">
+                        <i class="fas fa-user-plus me-2"></i> Input Setoran Siswa
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="savingsForm">
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-bold small">NOMOR REKENING</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-credit-card"></i></span>
+                                    <input type="number" class="form-control" id="accountNumber" placeholder="Contoh: 0080xxxx" required>
+                                </div>
+                                <div id="accountFeedback" class="form-text text-success fw-bold" style="display:none;">
+                                    <i class="fas fa-check-circle"></i> Rekening terdaftar
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-bold small">NAMA SISWA</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control" id="studentName" list="nameSuggestions" placeholder="Nama Lengkap" autocomplete="off" required>
+                                    <datalist id="nameSuggestions">
+                                        <!-- Suggestions will be populated by JS -->
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label text-muted fw-bold small">NOMINAL SAVINGS (RP)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">Rp</span>
+                                    <input type="number" class="form-control" id="amount" placeholder="0" min="1000" required>
+                                </div>
+                                <div class="form-text">Minimal setoran Rp 1.000</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-bjb shadow-sm">
+                                <i class="fas fa-save me-2"></i> SIMPAN DATA
+                            </button>
+                        </form>
+
+                        <!-- Total Box inside Left Column -->
+                        <div class="total-box shadow">
+                            <div class="small text-uppercase opacity-75">Total Dana Terkumpul</div>
+                            <div class="total-amount" id="grandTotal">Rp 0</div>
+                            <div class="mt-2 small"><i class="fas fa-chart-line"></i> Update Real-time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: CHART & TABLE -->
+            <div class="col-lg-8">
+                <!-- Chart Section -->
+                <div class="custom-card mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-secondary mb-4"><i class="fas fa-chart-bar me-2"></i>Grafik Akumulasi Tabungan Siswa</h5>
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="savingsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Section -->
+                <div class="custom-card">
+                    <div class="card-header-custom bg-secondary d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <span><i class="fas fa-history me-2"></i> Riwayat Transaksi</span>
+                        
+                        <div class="d-flex gap-2 align-items-center">
+                            <!-- Search Bar -->
+                            <div class="search-container">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Cari nama siswa...">
+                            </div>
+                            
+                            <button class="btn btn-sm btn-light text-danger fw-bold" onclick="clearData()">
+                                <i class="fas fa-trash-alt"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-custom table-hover mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Tanggal</th>
+                                        <th>Nama Siswa (Terdaftar)</th>
+                                        <th>No. Rekening</th>
+                                        <th class="text-end">Nominal</th>
+                                        <th class="text-center pe-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Data Rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyState" class="text-center p-5 text-muted" style="display: none;">
+                            <i class="fas fa-inbox fa-3x mb-3 opacity-25"></i>
+                            <p>Belum ada data tabungan masuk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER SECTION -->
+    <footer class="footer-bjb">
+        Menabung Digital by bank bjb Denpasar
+    </footer>
+
+    <!-- MODAL EDIT -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Transaksi</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Siswa</label>
+                        <input type="text" class="form-control" id="editName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nomor Rekening</label>
+                        <input type="text" class="form-control" id="editAccount">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nominal (Rp)</label>
+                        <input type="number" class="form-control" id="editAmount">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveEdit()">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State Management
+        let transactions = JSON.parse(localStorage.getItem('bjb_bps_data')) || [];
+        let chartInstance = null;
+        let editModalInstance = null;
+
+        // Utility: Convert to Title Case (e.g. "budi santoso" -> "Budi Santoso")
+        const toTitleCase = (str) => {
+            return str.replace(
+                /\w\S*/g,
+                function(txt) {
+                    return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+                }
+            );
+        };
+
+        // Formatter Rupiah
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        // Formatter Tanggal
+        const formatDate = (dateString) => {
+            const options = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            editModalInstance = new bootstrap.Modal(document.getElementById('editModal'));
+            updateSuggestions();
+            renderTable();
+            renderChart();
+            updateTotal();
+        });
+
+        // --- INTELLIGENT INPUT LOGIC ---
+
+        // 1. Saat mengetik Nama: Cari Rekening jika ada
+        document.getElementById('studentName').addEventListener('input', function() {
+            const val = this.value;
+            const existingStudent = transactions.find(t => t.name.toLowerCase() === val.toLowerCase());
+            if (existingStudent) {
+                document.getElementById('accountNumber').value = existingStudent.account;
+                // Visual feedback
+                document.getElementById('accountFeedback').style.display = 'block';
+                document.getElementById('accountFeedback').innerHTML = `<i class="fas fa-check-circle"></i> Terdaftar sebagai: ${existingStudent.name}`;
+            } else {
+                document.getElementById('accountFeedback').style.display = 'none';
+            }
+        });
+
+        // 2. Saat mengetik Rekening: Cari Nama jika ada (Reverse Lookup)
+        document.getElementById('accountNumber').addEventListener('input', function() {
+            const val = this.value;
+            const existingStudent = transactions.find(t => t.account === val);
+            if (existingStudent) {
+                // Auto-fill nama sesuai data terdaftar
+                document.getElementById('studentName').value = existingStudent.name;
+                document.getElementById('accountFeedback').style.display = 'block';
+                document.getElementById('accountFeedback').innerHTML = `<i class="fas fa-check-circle"></i> Rekening terdaftar: ${existingStudent.name}`;
+            } else {
+                document.getElementById('accountFeedback').style.display = 'none';
+            }
+        });
+
+        // Search Filter Logic
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            renderTable(this.value);
+        });
+
+        // Handle Form Submit (Tambah Data)
+        document.getElementById('savingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            let nameInput = document.getElementById('studentName').value.trim();
+            const accountInput = document.getElementById('accountNumber').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            if (nameInput && accountInput && amount > 0) {
+                
+                // DATA CONSISTENCY CHECK
+                // Cek apakah rekening ini sudah pernah ada sebelumnya
+                const existingAccount = transactions.find(t => t.account === accountInput);
+                
+                if (existingAccount) {
+                    // Jika rekening ada, PAKSA gunakan nama yang sudah terdaftar
+                    // Ini mencegah "Nama Random" atau typo pada satu rekening yang sama
+                    nameInput = existingAccount.name;
+                } else {
+                    // Jika rekening baru, format nama menjadi Title Case agar rapi
+                    nameInput = toTitleCase(nameInput);
+                }
+
+                const newTransaction = {
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    name: nameInput,
+                    account: accountInput,
+                    amount: amount
+                };
+
+                transactions.push(newTransaction);
+                saveData();
+                
+                // Reset form fields
+                document.getElementById('savingsForm').reset();
+                document.getElementById('accountFeedback').style.display = 'none';
+                document.getElementById('accountNumber').focus(); // Fokus ke rekening untuk input cepat berikutnya
+
+                // Update UI
+                updateSuggestions();
+                renderTable();
+                renderChart();
+                updateTotal();
+            }
+        });
+
+        // Update Datalist Suggestions
+        function updateSuggestions() {
+            const dataList = document.getElementById('nameSuggestions');
+            const uniqueNames = [...new Set(transactions.map(item => item.name))];
+            
+            dataList.innerHTML = '';
+            uniqueNames.forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                dataList.appendChild(option);
+            });
+        }
+
+        // Save to LocalStorage
+        function saveData() {
+            localStorage.setItem('bjb_bps_data', JSON.stringify(transactions));
+        }
+
+        // Render Table (Support Filter)
+        function renderTable(filterText = '') {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            let displayData = [...transactions].reverse();
+
+            // Filter Logic
+            if (filterText) {
+                displayData = displayData.filter(t => t.name.toLowerCase().includes(filterText.toLowerCase()));
+            }
+
+            if (displayData.length === 0) {
+                if (filterText) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Tidak ditemukan siswa dengan nama "${filterText}"</td></tr>`;
+                } else {
+                    emptyState.style.display = 'block';
+                }
+                return;
+            } else {
+                emptyState.style.display = 'none';
+            }
+
+            displayData.forEach(t => {
+                const row = `
+                    <tr>
+                        <td class="ps-4 text-muted small">${formatDate(t.date)}</td>
+                        <td class="fw-bold text-primary">${t.name}</td>
+                        <td><span class="badge bg-light text-dark border">${t.account}</span></td>
+                        <td class="text-end fw-bold text-success">+ ${formatRupiah(t.amount)}</td>
+                        <td class="text-center pe-4">
+                            <button class="btn btn-action btn-outline-primary" onclick="openEditModal(${t.id})" title="Edit Nominal">
+                                <i class="fas fa-pencil-alt fa-xs"></i>
+                            </button>
+                            <button class="btn btn-action btn-outline-danger" onclick="deleteTransaction(${t.id})" title="Hapus">
+                                <i class="fas fa-times fa-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Edit Functions
+        function openEditModal(id) {
+            const tx = transactions.find(t => t.id === id);
+            if (tx) {
+                document.getElementById('editId').value = tx.id;
+                document.getElementById('editName').value = tx.name;
+                document.getElementById('editAccount').value = tx.account;
+                document.getElementById('editAmount').value = tx.amount;
+                editModalInstance.show();
+            }
+        }
+
+        function saveEdit() {
+            const id = parseInt(document.getElementById('editId').value);
+            let name = document.getElementById('editName').value;
+            const account = document.getElementById('editAccount').value;
+            const amount = parseFloat(document.getElementById('editAmount').value);
+
+            const index = transactions.findIndex(t => t.id === id);
+            if (index !== -1 && name && amount > 0) {
+                // Apply Title Case on Edit too
+                name = toTitleCase(name);
+
+                transactions[index].name = name;
+                transactions[index].account = account;
+                transactions[index].amount = amount;
+                
+                saveData();
+                editModalInstance.hide();
+                renderTable(document.getElementById('searchInput').value);
+                renderChart();
+                updateTotal();
+                updateSuggestions();
+            } else {
+                alert("Data tidak valid. Pastikan nominal lebih dari 0.");
+            }
+        }
+
+        function deleteTransaction(id) {
+            if(confirm("Hapus transaksi ini?")) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveData();
+                renderTable(document.getElementById('searchInput').value);
+                renderChart();
+                updateTotal();
+                updateSuggestions();
+            }
+        }
+
+        // Update Total
+        function updateTotal() {
+            const total = transactions.reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById('grandTotal').innerText = formatRupiah(total);
+        }
+
+        // Render Chart
+        function renderChart() {
+            const ctx = document.getElementById('savingsChart').getContext('2d');
+
+            // Aggregate data by student name
+            const aggregated = {};
+            transactions.forEach(t => {
+                if (aggregated[t.name]) {
+                    aggregated[t.name] += t.amount;
+                } else {
+                    aggregated[t.name] = t.amount;
+                }
+            });
+
+            const labels = Object.keys(aggregated);
+            const data = Object.values(aggregated);
+
+            // Destroy previous chart if exists
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total Tabungan (IDR)',
+                        data: data,
+                        backgroundColor: 'rgba(0, 96, 175, 0.7)', // BJB Blue with opacity
+                        borderColor: 'rgba(0, 96, 175, 1)',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barThickness: 30,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return formatRupiah(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rp ' + value / 1000 + 'rb';
+                                }
+                            },
+                            grid: { borderDash: [2, 2] }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Clear Data Function
+        function clearData() {
+            if (confirm('Apakah Anda yakin ingin menghapus seluruh data tabungan? Data tidak bisa dikembalikan.')) {
+                transactions = [];
+                saveData();
+                renderTable();
+                renderChart();
+                updateTotal();
+                updateSuggestions();
+            }
+        }
+    </script>
+</body>
+</html>
